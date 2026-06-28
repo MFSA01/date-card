@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Go On A Date With Me? 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 25px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 450px;
+            width: 100%;
+            position: relative;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .photo-placeholder {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            border: 5px solid #fff;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        h1 {
+            color: #e91e63;
+            font-size: 28px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .decorations {
+            font-size: 30px;
+            margin: 15px 0;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .button-container {
+            margin-top: 30px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            position: relative;
+            min-height: 60px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(245, 87, 108, 0.4);
+        }
+
+        .no-btn {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #666;
+            position: absolute;
+        }
+
+        .no-btn:hover {
+            background: linear-gradient(135deg, #fed6e3 0%, #a8edea 100%);
+        }
+
+        .date-time-section {
+            margin-top: 30px;
+        }
+
+        .input-group {
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            color: #666;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input[type="date"],
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: border 0.3s ease;
+        }
+
+        input[type="date"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #f5576c;
+        }
+
+        .set-time-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .set-time-btn:hover {
+            transform: scale(1.02);
+        }
+
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .food-btn {
+            padding: 20px 10px;
+            font-size: 14px;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            min-height: 90px;
+        }
+
+        .food-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .food-icon {
+            font-size: 32px;
+        }
+
+        .final-message {
+            font-size: 24px;
+            color: #e91e63;
+            line-height: 1.6;
+            margin: 20px 0;
+        }
+
+        .hearts {
+            font-size: 40px;
+            margin: 20px 0;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .photo-placeholder {
+                width: 100px;
+                height: 100px;
+                font-size: 50px;
+            }
+
+            button {
+                padding: 12px 30px;
+                font-size: 16px;
+            }
+
+            .food-grid {
+                gap: 10px;
+            }
+
+            .food-btn {
+                padding: 15px 5px;
+                font-size: 12px;
+                min-height: 80px;
+            }
+
+            .food-icon {
+                font-size: 28px;
+            }
+
+            .final-message {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card" id="card">
+        <!-- Step 1: Initial Question -->
+        <div id="step1">
+            <div class="photo-placeholder">📸</div>
+            <h1>Will you go on a date with me? 💕</h1>
+            <div class="decorations">✨ 🌸 ✨</div>
+            <div class="button-container">
+                <button class="yes-btn" onclick="showStep2()">Yes! 💖</button>
+                <button class="no-btn" id="noBtn" onclick="moveButton()">No 😢</button>
+            </div>
+        </div>
+
+        <!-- Step 2: Date & Time -->
+        <div id="step2" class="hidden">
+            <h1>So... when are you free? 🥰</h1>
+            <div class="decorations">💝 ⭐ 💝</div>
+            <div class="date-time-section">
+                <div class="input-group">
+                    <label>📅 Pick a date:</label>
+                    <input type="date" id="dateInput" required>
+                </div>
+                <div class="input-group">
+                    <label>⏰ Choose a time:</label>
+                    <select id="timeInput">
+                        <option value="">Select time...</option>
+                        <option value="09:00">09:00 AM</option>
+                        <option value="10:00">10:00 AM</option>
+                        <option value="11:00">11:00 AM</option>
+                        <option value="12:00">12:00 PM</option>
+                        <option value="13:00">01:00 PM</option>
+                        <option value="14:00">02:00 PM</option>
+                        <option value="15:00">03:00 PM</option>
+                        <option value="16:00">04:00 PM</option>
+                        <option value="17:00">05:00 PM</option>
+                        <option value="18:00">06:00 PM</option>
+                        <option value="19:00">07:00 PM</option>
+                        <option value="20:00">08:00 PM</option>
+                    </select>
+                </div>
+                <button class="set-time-btn" onclick="showStep3()">Set the time ⏰</button>
+            </div>
+        </div>
+
+        <!-- Step 3: Food Choice -->
+        <div id="step3" class="hidden">
+            <h1>What are we feeling? 🍽️</h1>
+            <div class="decorations">🌟 💕 🌟</div>
+            <div class="food-grid">
+                <button class="food-btn" onclick="showStep4('Pizza')">
+                    <span class="food-icon">🍕</span>
+                    <span>Pizza</span>
+                </button>
+                <button class="food-btn" onclick="showStep4('Sushi')">
+                    <span class="food-icon">🍣</span>
+                    <span>Sushi</span>
+                </button>
+                <button class="food-btn" onclick="showStep4('Burger')">
+                    <span class="food-icon">🍔</span>
+                    <span>Burger</span>
+                </button>
+                <button class="food-btn" onclick="showStep4('Pasta')">
+                    <span class="food-icon">🍝</span>
+                    <span>Pasta</span>
+                </button>
+                <button class="food-btn" onclick="showStep4('Coffee')">
+                    <span class="food-icon">☕</span>
+                    <span>Coffee</span>
+                </button>
+                <button class="food-btn" onclick="showStep4('Dessert')">
+                    <span class="food-icon">🍰</span>
+                    <span>Dessert</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 4: Final Message -->
+        <div id="step4" class="hidden">
+            <div class="hearts">💖 💕 💗 💓 💝</div>
+            <div class="final-message">
+                Be ready,<br>
+                I'm coming to get you! 🚗💨
+            </div>
+            <div class="decorations">✨ See you soon! ✨</div>
+            <div class="hearts">💘 💞 💖 💕 💗</div>
+            <div style="margin-top: 20px; color: #666; font-size: 14px;">
+                <p><strong>Date:</strong> <span id="selectedDate"></span></p>
+                <p><strong>Time:</strong> <span id="selectedTime"></span></p>
+                <p><strong>Food:</strong> <span id="selectedFood"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let noBtnClickCount = 0;
+
+        function moveButton() {
+            const noBtn = document.getElementById('noBtn');
+            const container = document.querySelector('.button-container');
+            const containerRect = container.getBoundingClientRect();
+            
+            noBtnClickCount++;
+            
+            // Generate random position within the container
+            const maxX = containerRect.width - noBtn.offsetWidth;
+            const maxY = containerRect.height - noBtn.offsetHeight;
+            
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            
+            // After 5 attempts, make the no button smaller and harder to click
+            if (noBtnClickCount >= 5) {
+                noBtn.style.transform = 'scale(0.7)';
+                noBtn.textContent = 'No? 🥺';
+            }
+        }
+
+        function showStep2() {
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('step2').classList.remove('hidden');
+            
+            // Set minimum date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('dateInput').setAttribute('min', today);
+        }
+
+        function showStep3() {
+            const dateInput = document.getElementById('dateInput').value;
+            const timeInput = document.getElementById('timeInput').value;
+            
+            if (!dateInput || !timeInput) {
+                alert('Please select both date and time! 💕');
+                return;
+            }
+            
+            document.getElementById('step2').classList.add('hidden');
+            document.getElementById('step3').classList.remove('hidden');
+        }
+
+        function showStep4(food) {
+            const dateInput = document.getElementById('dateInput').value;
+            const timeInput = document.getElementById('timeInput').value;
+            
+            // Format the date nicely
+            const dateObj = new Date(dateInput);
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const formattedDate = dateObj.toLocaleDateString('id-ID', options);
+            
+            document.getElementById('selectedDate').textContent = formattedDate;
+            document.getElementById('selectedTime').textContent = timeInput;
+            document.getElementById('selectedFood').textContent = food;
+            
+            document.getElementById('step3').classList.add('hidden');
+            document.getElementById('step4').classList.remove('hidden');
+            
+            // Add confetti effect
+            createConfetti();
+        }
+
+        function createConfetti() {
+            const colors = ['💖', '💕', '💗', '💓', '💝', '⭐', '✨', '🌸'];
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.textContent = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.position = 'fixed';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '-50px';
+                confetti.style.fontSize = '24px';
+                confetti.style.animation = `fall ${2 + Math.random() * 3}s linear forwards`;
+                confetti.style.zIndex = '1000';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 5000);
+            }
+        }
+
+        // Add falling animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fall {
+                to {
+                    transform: translateY(100vh) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
