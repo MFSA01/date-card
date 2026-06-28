@@ -140,18 +140,6 @@ Jalan di semua browser modern yang JavaScript-nya aktif.
 | Validasi Form | Semua field harus diisi | ✅ |
 | Transisi Smooth | Antar semua step | ✅ |
 
-## 🤝 Kontribusi
-
-Boleh banget kalo mau contribute! Bisa:
-- Laporin bug
-- Kasih saran fitur baru
-- Kirim pull request
-- Bantu improve dokumentasi
-
-## 📝 Lisensi
-
-Project ini open source dengan [MIT License](LICENSE).
-
 ## 💖 Cocok Buat
 
 - 💑 Ngajak gebetan atau pacar ngedate
@@ -177,19 +165,7 @@ Project ini open source dengan [MIT License](LICENSE).
 - **Performance**: Animasi smooth 60fps
 - **Accessibility**: Struktur HTML yang proper
 
-## 📸 Screenshot
-
-*Tambahin screenshot di sini buat showcase website-nya!*
-
-## ⭐ Dukung Project Ini
-
-Kalo suka sama project ini, kasih ⭐ dong di GitHub!
-
 ## 📧 Kontak
-
-Ada pertanyaan atau saran? Langsung aja reach out atau buka issue!
-
----
 
 Dibuat dengan 💖 dan banyak ☕
 
