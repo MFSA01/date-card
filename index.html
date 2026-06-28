@@ -340,11 +340,18 @@
                 <p><strong>Time:</strong> <span id="selectedTime"></span></p>
                 <p><strong>Food:</strong> <span id="selectedFood"></span></p>
             </div>
+            
+            <div style="margin-top: 25px; color: #e91e63; font-size: 16px; font-weight: 600;">
+                📱 Mengarahkan ke WhatsApp dalam 3 detik...
+            </div>
         </div>
     </div>
 
     <script>
         let noBtnClickCount = 0;
+        
+        // GANTI NOMOR INI DENGAN NOMOR WHATSAPP KAMU (FORMAT: 62xxxxx tanpa +)
+        const YOUR_WHATSAPP_NUMBER = "6281234567890"; // Contoh: 6281234567890
 
         function moveButton() {
             const noBtn = document.getElementById('noBtn');
@@ -410,6 +417,26 @@
             
             // Add confetti effect
             createConfetti();
+            
+            // Auto send to WhatsApp after 3 seconds
+            setTimeout(() => {
+                sendToWhatsApp(formattedDate, timeInput, food);
+            }, 3000);
+        }
+
+        function sendToWhatsApp(date, time, food) {
+            const message = `🎉 YESS! Aku udah setuju buat ngedate! 💕
+
+📅 *Tanggal:* ${date}
+⏰ *Waktu:* ${time}  
+🍽️ *Makanan:* ${food}
+
+Aku tunggu ya! Jangan telat lho 😊✨
+
+#DateConfirmed #ExcitedAlready`;
+
+            const whatsappUrl = `https://wa.me/${+6281521518156}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
         }
 
         function createConfetti() {
